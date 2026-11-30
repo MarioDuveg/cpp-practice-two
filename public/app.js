@@ -5,8 +5,9 @@ let activeCategory = 'Todos';
 let isJudging = false;
 
 const $ = (id) => document.getElementById(id);
-const bstIds = new Set(['visit', 'height', 'ancestors', 'whatlevelami']);
-const storageKey = (id) => `cpp-practice-ds-${bstIds.has(id) ? 'v11' : 'v10'}-code:${id}`;
+const bstIds = new Set(['height', 'ancestors', 'whatlevelami']);
+const traversalIds = new Set(['preorder', 'inorder', 'postorder', 'level-by-level']);
+const storageKey = (id) => `cpp-practice-ds-${traversalIds.has(id) ? 'v12' : bstIds.has(id) ? 'v11' : 'v10'}-code:${id}`;
 const solvedStorageKey = 'cpp-practice-ds-v10-solved';
 
 function getSolvedProblems() {

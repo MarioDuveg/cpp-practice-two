@@ -1,36 +1,39 @@
-# C++ Practice Judge — Estructuras de datos (ds-v11)
+# C++ Practice Judge — Estructuras de datos (ds-v12)
 
-Plataforma de práctica de algoritmos en **C++17** con editor Monaco, compilación real mediante `g++`, casos visibles y ocultos, y progreso local por ejercicio. Esta versión sustituye el catálogo anterior por 15 problemas.
+Plataforma de práctica de algoritmos en **C++17** con editor Monaco, compilación real mediante `g++`, casos visibles y ocultos, y progreso local por ejercicio. Esta versión sustituye el catálogo anterior por 18 problemas.
 
 ## Problemas incluidos
 
 | # | Método | Categoría |
 |---|---|---|
-| 1 | `visit` | BST |
-| 2 | `height` | BST |
-| 3 | `ancestors` | BST |
-| 4 | `whatlevelamI` | BST |
-| 5 | `heapify` | Heap |
-| 6 | `DFS` | Grafos |
-| 7 | `BFS` | Grafos |
-| 8 | `isTree` | Grafos |
-| 9 | `topologicalSort` | Grafos |
-| 10 | `bipartiteGraph` | Grafos |
-| 11 | `containsDuplicate` | HashSet |
-| 12 | `intersection` | HashSet |
-| 13 | `missingNumber` | HashSet |
-| 14 | `countFrequency` | HashMap |
-| 15 | `twoSum` | HashMap |
+| 1 | `preorder` | BST |
+| 2 | `inorder` | BST |
+| 3 | `postorder` | BST |
+| 4 | `levelByLevel` | BST |
+| 5 | `height` | BST |
+| 6 | `ancestors` | BST |
+| 7 | `whatlevelamI` | BST |
+| 8 | `heapify` | Heap |
+| 9 | `DFS` | Grafos |
+| 10 | `BFS` | Grafos |
+| 11 | `isTree` | Grafos |
+| 12 | `topologicalSort` | Grafos |
+| 13 | `bipartiteGraph` | Grafos |
+| 14 | `containsDuplicate` | HashSet |
+| 15 | `intersection` | HashSet |
+| 16 | `missingNumber` | HashSet |
+| 17 | `countFrequency` | HashMap |
+| 18 | `twoSum` | HashMap |
 
-Hay 100 casos de prueba en total. Cada problema incluye enunciado, restricciones, ejemplos, plantilla de código y casos visibles y ocultos. **Ejecutar** evalúa todos los casos visibles; **Enviar** evalúa todos los casos del ejercicio. El juez compara respuestas impresas ignorando diferencias de espacios y saltos de línea. Para `heapify`, verifica tanto la propiedad de max-heap como la conservación del multiconjunto de entrada. Para `topologicalSort`, verifica que cada vértice aparezca exactamente una vez y que se respete cada arco. `intersection` y `twoSum` aceptan cualquier orden válido; `countFrequency` serializa el mapa por clave para comparar sin depender del orden de iteración.
+Hay 121 casos de prueba en total. Cada problema incluye enunciado, restricciones, ejemplos, plantilla de código y casos visibles y ocultos. **Ejecutar** evalúa todos los casos visibles; **Enviar** evalúa todos los casos del ejercicio. El juez compara respuestas impresas ignorando diferencias de espacios y saltos de línea. Para `heapify`, verifica tanto la propiedad de max-heap como la conservación del multiconjunto de entrada. Para `topologicalSort`, verifica que cada vértice aparezca exactamente una vez y que se respete cada arco. `intersection` y `twoSum` aceptan cualquier orden válido; `countFrequency` serializa el mapa por clave para comparar sin depender del orden de iteración.
 
 ### Convenciones de los ejercicios
 
 - Para BST, el juez proporciona `Nodo` (`dato`, `izquierdo`, `derecho`), construye el árbol y llama a los métodos de `class Solution` pasando `Nodo* raiz` como primer parámetro. La definición de `Nodo` aparece como comentario en cada plantilla; no la declares de nuevo. No necesitas implementar `main()`, constructores ni inserción. La raíz tiene nivel 0 y la altura de un árbol vacío es -1. Los arreglos que describen un BST representan el orden de inserción, no un recorrido.
-- Los 15 problemas utilizan métodos públicos de `class Solution`. No escribas `main()`: el juez lo genera. Los headers STL requeridos están incluidos.
+- Los 18 problemas utilizan métodos públicos de `class Solution`. No escribas `main()`: el juez lo genera. Los headers STL requeridos están incluidos.
 - Los grafos son dirigidos con vértices numerados desde 0. DFS recorre vecinos en orden creciente; BFS conserva el orden de cada lista. `isTree` considera árboles dirigidos con una raíz, y `bipartiteGraph` ignora la orientación de los arcos. Se admite el caso de un solo vértice sin arcos.
 - Las complejidades y las estructuras exigidas forman parte de los requisitos didácticos. El juez verifica resultados y aplica límites de tiempo, pero no demuestra formalmente la complejidad ni comprueba de forma estática que se utilice una estructura específica o que no se invoquen funciones prohibidas. Es necesaria la revisión del código para esos criterios.
-- El código de los cuatro BST utiliza nuevas claves de `localStorage` para mostrar las plantillas actualizadas sin sobrescribir el código anterior. Los otros 11 ejercicios y las marcas de resuelto conservan sus claves de ds-v10.
+- Los cuatro recorridos independientes usan identificadores y claves de `localStorage` nuevos (ds-v12); el código anterior de `visit` no se borra, pero no se muestra ni se marca automáticamente como resuelto en los nuevos ejercicios. Los otros 14 ejercicios conservan sus claves de código y progreso.
 
 ## Ejecutar localmente
 
@@ -51,7 +54,7 @@ Para un despliegue nuevo, sube el proyecto a GitHub y conecta el repositorio med
 
 ### Verificación y diagnóstico
 
-- `GET /api/health` debe indicar `ok: true`, `version: "ds-v11"`, `standard: "C++17"` y `problems: 15`.
+- `GET /api/health` debe indicar `ok: true`, `version: "ds-v12"`, `standard: "C++17"` y `problems: 18`.
 - `GET /api/diagnostics/compiler` verifica la disponibilidad del compilador y una compilación mínima. En Docker, `pchExists` debe ser `true`.
 - Los logs de Render registran las peticiones de API y las etapas de compilación y ejecución.
 - Límites existentes: 45 segundos de compilación, 3.5 segundos por caso, 55 segundos globales del servidor y 60 segundos para peticiones POST del navegador. El límite de concurrencia predeterminado es un envío.
