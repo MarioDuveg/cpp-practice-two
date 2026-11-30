@@ -1,4 +1,4 @@
-# C++ Practice Judge — Estructuras de datos (ds-v12)
+# C++ Practice Judge — Estructuras de datos (ds-v13)
 
 Plataforma de práctica de algoritmos en **C++17** con editor Monaco, compilación real mediante `g++`, casos visibles y ocultos, y progreso local por ejercicio. Esta versión sustituye el catálogo anterior por 18 problemas.
 
@@ -54,7 +54,7 @@ Para un despliegue nuevo, sube el proyecto a GitHub y conecta el repositorio med
 
 ### Verificación y diagnóstico
 
-- `GET /api/health` debe indicar `ok: true`, `version: "ds-v12"`, `standard: "C++17"` y `problems: 18`.
+- `GET /api/health` debe indicar `ok: true`, `version: "ds-v13"`, `standard: "C++17"` y `problems: 18`.
 - `GET /api/diagnostics/compiler` verifica la disponibilidad del compilador y una compilación mínima. En Docker, `pchExists` debe ser `true`.
 - Los logs de Render registran las peticiones de API y las etapas de compilación y ejecución.
 - Límites existentes: 45 segundos de compilación, 3.5 segundos por caso, 55 segundos globales del servidor y 60 segundos para peticiones POST del navegador. El límite de concurrencia predeterminado es un envío.
@@ -81,3 +81,7 @@ cpp-practice-main/
 ## Seguridad importante
 
 El runner original ejecuta código C++ enviado por los usuarios como el mismo usuario no privilegiado que ejecuta el servicio dentro del contenedor. Tiene límites de tiempo, tamaño de salida del proceso y concurrencia, pero **no es un sandbox de seguridad fuerte**, ni garantiza límites efectivos de memoria, acceso a archivos o red. No despliegues este runner como servicio público para usuarios no confiables sin aislar la ejecución de código con infraestructura dedicada (por ejemplo, Judge0 o nsjail), y evita guardar secretos en el contenedor. Los casos ocultos no se envían por la API pública, pero el aislamiento del runner es necesario para protegerlos ante código arbitrario.
+
+### Corrección de interfaz (ds-v13)
+
+Se desactiva `automaticLayout` de Monaco y se programa el ajuste de tamaño con `requestAnimationFrame`, únicamente cuando cambian las dimensiones. Se estabiliza la cuadrícula de la consola y se excluyen del manejador global los dos avisos conocidos de ResizeObserver, sin ocultar errores reales del juez. Los 18 ejercicios, sus 121 pruebas y las claves de almacenamiento local permanecen sin cambios.

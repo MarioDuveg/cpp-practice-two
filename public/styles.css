@@ -104,7 +104,7 @@ button { cursor: pointer; }
   line-height: 1;
 }
 
-.workspace { min-width: 0; display: grid; grid-template-columns: minmax(360px, 42%) minmax(520px, 58%); height: 100%; }
+.workspace { min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(360px, 42%) minmax(520px, 58%); height: 100%; }
 .problem-pane { overflow-y: auto; padding: 24px 26px 48px; border-right: 1px solid var(--border); background: var(--panel); }
 .problem-title-row { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
 .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 10px; color: var(--muted); font-weight: 800; }
@@ -125,7 +125,7 @@ h1 { font-size: 24px; margin: 6px 0 0; line-height: 1.22; }
 .test-card { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
 .test-card .expected { color: var(--green); }
 
-.code-pane { min-width: 0; display: grid; grid-template-rows: 42px minmax(160px, 1fr) minmax(160px, 34%); background: #101214; }
+.code-pane { min-width: 0; min-height: 0; display: grid; grid-template-rows: 42px minmax(160px, 1fr) minmax(160px, 34%); background: #101214; }
 .editor-head, .results-head {
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 12px; border-bottom: 1px solid var(--border); background: #181b1e;
@@ -133,9 +133,9 @@ h1 { font-size: 24px; margin: 6px 0 0; line-height: 1.22; }
 .editor-head strong, .results-head strong { font-size: 12px; }
 .editor-head span, .results-head span { color: var(--muted); font-size: 10px; margin-left: 8px; }
 .save-status { color: var(--muted) !important; }
-.editor { min-height: 0; }
-.results-pane { border-top: 1px solid var(--border); min-height: 0; display: grid; grid-template-rows: 44px 1fr; background: #0d0f11; }
-.results-body { overflow: auto; padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.editor { min-width: 0; min-height: 0; overflow: hidden; contain: size; }
+.results-pane { border-top: 1px solid var(--border); min-height: 0; display: grid; grid-template-rows: 44px minmax(0, 1fr); background: #0d0f11; }
+.results-body { min-width: 0; min-height: 0; overflow: auto; padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .empty-state { color: var(--muted); font-size: 12px; line-height: 1.6; }
 .verdict { margin-left: auto; padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; }
 .verdict.neutral { background: #2a2e33; color: #b7bdc5; }

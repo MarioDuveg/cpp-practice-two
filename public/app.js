@@ -108,7 +108,7 @@ function initEditor() {
       lineHeight: 21,
       fontLigatures: true,
       minimap: { enabled: false },
-      automaticLayout: true,
+      automaticLayout: false,
       scrollBeyondLastLine: false,
       tabSize: 4,
       insertSpaces: true,
@@ -116,6 +116,33 @@ function initEditor() {
       padding: { top: 12 },
       suggest: { showWords: true },
       quickSuggestions: true
+    });
+
+    // El observador solo programa el trabajo; no modifica el DOM dentro
+    // de la notificación de ResizeObserver. Evita relayouts redundantes.
+    const editorHost = $('editor');
+    let layoutFrame = null;
+    let lastWidth = -1;
+    let lastHeight = -1;
+    const scheduleEditorLayout = () => {
+      if (layoutFrame !== null) return;
+      layoutFrame = requestAnimationFrame(() => {
+        layoutFrame = null;
+        const width = editorHost.clientWidth;
+        const height = editorHost.clientHeight;
+        if (width <= 0 || height <= 0) return;
+        if (width === lastWidth && height === lastHeight) return;
+        lastWidth = width;
+        lastHeight = height;
+        editor.layout({ width, height });
+      });
+    };
+    const layoutObserver = new ResizeObserver(scheduleEditorLayout);
+    layoutObserver.observe(editorHost);
+    scheduleEditorLayout();
+    editor.onDidDispose(() => {
+      layoutObserver.disconnect();
+      if (layoutFrame !== null) cancelAnimationFrame(layoutFrame);
     });
 
     // Enter especial solicitado: la nueva línea empieza exactamente en la
@@ -362,6 +389,13 @@ function showInterfaceError(message) {
 }
 
 window.addEventListener('error', (event) => {
+  // Avisos de entrega diferida del navegador: no son errores del juez.
+  // Filtrar únicamente los dos mensajes conocidos, sin ocultar otros fallos.
+  if (event.message === 'ResizeObserver loop completed with undelivered notifications.' ||
+      event.message === 'ResizeObserver loop limit exceeded') {
+    event.preventDefault();
+    return;
+  }
   console.error('[FRONTEND ERROR]', event.error || event.message);
   showInterfaceError(event.message || 'Error JavaScript inesperado.');
 });
