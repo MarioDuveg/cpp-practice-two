@@ -5,7 +5,8 @@ let activeCategory = 'Todos';
 let isJudging = false;
 
 const $ = (id) => document.getElementById(id);
-const storageKey = (id) => `cpp-practice-ds-v10-code:${id}`;
+const bstIds = new Set(['visit', 'height', 'ancestors', 'whatlevelami']);
+const storageKey = (id) => `cpp-practice-ds-${bstIds.has(id) ? 'v11' : 'v10'}-code:${id}`;
 const solvedStorageKey = 'cpp-practice-ds-v10-solved';
 
 function getSolvedProblems() {

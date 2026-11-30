@@ -4,82 +4,82 @@
     "title": "01. visit — Recorridos de un BST",
     "difficulty": "Medium",
     "category": "BST",
-    "statement": "Implementa visit(int orden) para imprimir los valores separados por espacios: 1 = preorder (raíz, izquierda, derecha); 2 = inorder (izquierda, raíz, derecha); 3 = postorder (izquierda, derecha, raíz); 4 = por niveles (de izquierda a derecha). Para el cuarto recorrido utiliza una cola. Un árbol vacío no imprime valores.",
+    "statement": "Implementa visit(Nodo* raiz, int orden). La plataforma proporciona el puntero raiz del BST (nullptr si está vacío). Imprime los valores separados por espacios: 1 = preorder (raíz, izquierda, derecha); 2 = inorder (izquierda, raíz, derecha); 3 = postorder (izquierda, derecha, raíz); 4 = por niveles (de izquierda a derecha). Para el cuarto recorrido utiliza una cola. Un árbol vacío no imprime valores.",
     "constraints": [
       "BST válido sin duplicados, posiblemente vacío.",
       "1 ≤ orden ≤ 4.",
       "No modifiques el BST. Tiempo O(n); espacio O(h) en recorridos recursivos y O(w) por niveles, donde w es el ancho máximo."
     ],
-    "template": "// La plataforma define Nodo: int dato; Nodo* izquierdo; Nodo* derecho;\nclass BST {\nprivate:\n    Nodo* raiz;\n    // Puedes agregar métodos auxiliares aquí.\npublic:\n    explicit BST(Nodo* r) : raiz(r) {}\n\n    void visit(int orden) const {\n        // Tu código aquí\n    }\n};",
+    "template": "/*\nNodo está definido por la plataforma así:\nstruct Nodo {\n    int dato;\n    Nodo* izquierdo;\n    Nodo* derecho;\n};\n*/\nclass Solution {\npublic:\n    void visit(Nodo* raiz, int orden) {\n        // Tu código aquí\n    }\n};",
     "examples": [
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], visit(1)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], visit(raiz, 1)",
         "output": "50 30 20 40 70 60 80"
       },
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], visit(2)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], visit(raiz, 2)",
         "output": "20 30 40 50 60 70 80"
       }
     ],
     "tests": [
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], visit(1)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], visit(raiz, 1)",
         "expected": "50 30 20 40 70 60 80",
-        "code": "BST b(buildBST({50,30,70,20,40,60,80})); b.visit(1); __answer = __discard.str();",
+        "code": "Solution s; Nodo* raiz = buildBST({50,30,70,20,40,60,80}); s.visit(raiz, 1); __answer = __discard.str();",
         "hidden": false,
         "validation": {
           "type": "printed"
         }
       },
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], visit(2)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], visit(raiz, 2)",
         "expected": "20 30 40 50 60 70 80",
-        "code": "BST b(buildBST({50,30,70,20,40,60,80})); b.visit(2); __answer = __discard.str();",
+        "code": "Solution s; Nodo* raiz = buildBST({50,30,70,20,40,60,80}); s.visit(raiz, 2); __answer = __discard.str();",
         "hidden": false,
         "validation": {
           "type": "printed"
         }
       },
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], visit(3)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], visit(raiz, 3)",
         "expected": "20 40 30 60 80 70 50",
-        "code": "BST b(buildBST({50,30,70,20,40,60,80})); b.visit(3); __answer = __discard.str();",
+        "code": "Solution s; Nodo* raiz = buildBST({50,30,70,20,40,60,80}); s.visit(raiz, 3); __answer = __discard.str();",
         "hidden": false,
         "validation": {
           "type": "printed"
         }
       },
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], visit(4)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], visit(raiz, 4)",
         "expected": "50 30 70 20 40 60 80",
-        "code": "BST b(buildBST({50,30,70,20,40,60,80})); b.visit(4); __answer = __discard.str();",
+        "code": "Solution s; Nodo* raiz = buildBST({50,30,70,20,40,60,80}); s.visit(raiz, 4); __answer = __discard.str();",
         "hidden": false,
         "validation": {
           "type": "printed"
         }
       },
       {
-        "input": "BST (orden de inserción) = [], visit(4)",
+        "input": "BST (orden de inserción) = [], visit(raiz, 4)",
         "expected": "",
-        "code": "BST b(buildBST({})); b.visit(4); __answer = __discard.str();",
+        "code": "Solution s; Nodo* raiz = buildBST({}); s.visit(raiz, 4); __answer = __discard.str();",
         "hidden": true,
         "validation": {
           "type": "printed"
         }
       },
       {
-        "input": "BST (orden de inserción) = [9,8,7], visit(3)",
+        "input": "BST (orden de inserción) = [9,8,7], visit(raiz, 3)",
         "expected": "7 8 9",
-        "code": "BST b(buildBST({9,8,7})); b.visit(3); __answer = __discard.str();",
+        "code": "Solution s; Nodo* raiz = buildBST({9,8,7}); s.visit(raiz, 3); __answer = __discard.str();",
         "hidden": true,
         "validation": {
           "type": "printed"
         }
       },
       {
-        "input": "BST (orden de inserción) = [1,4,2,3], visit(4)",
+        "input": "BST (orden de inserción) = [1,4,2,3], visit(raiz, 4)",
         "expected": "1 4 2 3",
-        "code": "BST b(buildBST({1,4,2,3})); b.visit(4); __answer = __discard.str();",
+        "code": "Solution s; Nodo* raiz = buildBST({1,4,2,3}); s.visit(raiz, 4); __answer = __discard.str();",
         "hidden": true,
         "validation": {
           "type": "printed"
@@ -92,58 +92,58 @@
     "title": "02. height — Altura de un BST",
     "difficulty": "Easy",
     "category": "BST",
-    "statement": "Calcula la altura como el número de aristas del camino más largo desde la raíz hasta una hoja. El árbol vacío tiene altura -1; un solo nodo tiene altura 0.",
+    "statement": "Implementa height(Nodo* raiz). La plataforma proporciona el puntero raiz del BST (nullptr si está vacío). Calcula la altura como el número de aristas del camino más largo desde la raíz hasta una hoja. El árbol vacío tiene altura -1; un solo nodo tiene altura 0.",
     "constraints": [
       "BST válido, posiblemente vacío.",
       "No modifiques el árbol.",
       "Tiempo O(n); espacio O(h+1) si usas recursión."
     ],
-    "template": "// La plataforma define Nodo: int dato; Nodo* izquierdo; Nodo* derecho;\nclass BST {\nprivate:\n    Nodo* raiz;\n    // Puedes agregar métodos auxiliares aquí.\npublic:\n    explicit BST(Nodo* r) : raiz(r) {}\n\n    int height() const {\n        // Tu código aquí\n        return -1;\n    }\n};",
+    "template": "/*\nNodo está definido por la plataforma así:\nstruct Nodo {\n    int dato;\n    Nodo* izquierdo;\n    Nodo* derecho;\n};\n*/\nclass Solution {\npublic:\n    int height(Nodo* raiz) {\n        // Tu código aquí\n        return -1;\n    }\n};",
     "examples": [
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], height()",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], height(raiz)",
         "output": "2"
       },
       {
-        "input": "Árbol B · BST (orden de inserción) = [42], height()",
+        "input": "Árbol B · BST (orden de inserción) = [42], height(raiz)",
         "output": "0"
       }
     ],
     "tests": [
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], height()",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], height(raiz)",
         "expected": "2",
-        "code": "BST b(buildBST({50,30,70,20,40,60,80})); __answer = ans(b.height());",
+        "code": "Solution s; Nodo* raiz = buildBST({50,30,70,20,40,60,80}); __answer = ans(s.height(raiz));",
         "hidden": false
       },
       {
-        "input": "Árbol B · BST (orden de inserción) = [42], height()",
+        "input": "Árbol B · BST (orden de inserción) = [42], height(raiz)",
         "expected": "0",
-        "code": "BST b(buildBST({42})); __answer = ans(b.height());",
+        "code": "Solution s; Nodo* raiz = buildBST({42}); __answer = ans(s.height(raiz));",
         "hidden": false
       },
       {
-        "input": "Árbol C · BST (orden de inserción) = [10,20,30,40], height()",
+        "input": "Árbol C · BST (orden de inserción) = [10,20,30,40], height(raiz)",
         "expected": "3",
-        "code": "BST b(buildBST({10,20,30,40})); __answer = ans(b.height());",
+        "code": "Solution s; Nodo* raiz = buildBST({10,20,30,40}); __answer = ans(s.height(raiz));",
         "hidden": false
       },
       {
-        "input": "Árbol D · BST (orden de inserción) = [], height()",
+        "input": "Árbol D · BST (orden de inserción) = [], height(raiz)",
         "expected": "-1",
-        "code": "BST b(buildBST({})); __answer = ans(b.height());",
+        "code": "Solution s; Nodo* raiz = buildBST({}); __answer = ans(s.height(raiz));",
         "hidden": false
       },
       {
-        "input": "BST (orden de inserción) = [8,4,2,1,12], height()",
+        "input": "BST (orden de inserción) = [8,4,2,1,12], height(raiz)",
         "expected": "3",
-        "code": "BST b(buildBST({8,4,2,1,12})); __answer = ans(b.height());",
+        "code": "Solution s; Nodo* raiz = buildBST({8,4,2,1,12}); __answer = ans(s.height(raiz));",
         "hidden": true
       },
       {
-        "input": "BST (orden de inserción) = [5,3,7,6], height()",
+        "input": "BST (orden de inserción) = [5,3,7,6], height(raiz)",
         "expected": "2",
-        "code": "BST b(buildBST({5,3,7,6})); __answer = ans(b.height());",
+        "code": "Solution s; Nodo* raiz = buildBST({5,3,7,6}); __answer = ans(s.height(raiz));",
         "hidden": true
       }
     ]
@@ -153,46 +153,46 @@
     "title": "03. ancestors — Ancestros de un nodo",
     "difficulty": "Easy",
     "category": "BST",
-    "statement": "Busca dato aprovechando las comparaciones del BST e imprime sus ancestros desde la raíz hasta su padre, separados por espacios. No incluyas el dato buscado. Si el dato es la raíz o no existe, no imprimas valores.",
+    "statement": "Implementa ancestors(Nodo* raiz, int dato). La plataforma proporciona el puntero raiz del BST (nullptr si está vacío). Busca dato aprovechando las comparaciones del BST e imprime sus ancestros desde la raíz hasta su padre, separados por espacios. No incluyas el dato buscado. Si el dato es la raíz o no existe, no imprimas valores.",
     "constraints": [
       "BST válido, sin duplicados, posiblemente vacío.",
       "No modifiques el BST.",
       "Tiempo O(h+1); espacio auxiliar O(h+1) o menor."
     ],
-    "template": "// La plataforma define Nodo: int dato; Nodo* izquierdo; Nodo* derecho;\nclass BST {\nprivate:\n    Nodo* raiz;\n    // Puedes agregar métodos auxiliares aquí.\npublic:\n    explicit BST(Nodo* r) : raiz(r) {}\n\n    void ancestors(int dato) const {\n        // Tu código aquí\n    }\n};",
+    "template": "/*\nNodo está definido por la plataforma así:\nstruct Nodo {\n    int dato;\n    Nodo* izquierdo;\n    Nodo* derecho;\n};\n*/\nclass Solution {\npublic:\n    void ancestors(Nodo* raiz, int dato) {\n        // Tu código aquí\n    }\n};",
     "examples": [
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], ancestors(60)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], ancestors(raiz, 60)",
         "output": "50 70"
       },
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], ancestors(20)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], ancestors(raiz, 20)",
         "output": "50 30"
       }
     ],
     "tests": [
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], ancestors(60)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], ancestors(raiz, 60)",
         "expected": "50 70",
-        "code": "BST b(buildBST({50,30,70,20,40,60,80})); b.ancestors(60); __answer = __discard.str();",
+        "code": "Solution s; Nodo* raiz = buildBST({50,30,70,20,40,60,80}); s.ancestors(raiz, 60); __answer = __discard.str();",
         "hidden": false,
         "validation": {
           "type": "printed"
         }
       },
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], ancestors(20)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], ancestors(raiz, 20)",
         "expected": "50 30",
-        "code": "BST b(buildBST({50,30,70,20,40,60,80})); b.ancestors(20); __answer = __discard.str();",
+        "code": "Solution s; Nodo* raiz = buildBST({50,30,70,20,40,60,80}); s.ancestors(raiz, 20); __answer = __discard.str();",
         "hidden": false,
         "validation": {
           "type": "printed"
         }
       },
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], ancestors(50)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], ancestors(raiz, 50)",
         "expected": "",
-        "code": "BST b(buildBST({50,30,70,20,40,60,80})); b.ancestors(50); __answer = __discard.str();",
+        "code": "Solution s; Nodo* raiz = buildBST({50,30,70,20,40,60,80}); s.ancestors(raiz, 50); __answer = __discard.str();",
         "hidden": false,
         "validation": {
           "type": "printed"
@@ -200,9 +200,9 @@
         "publicExpected": "(sin valores impresos)"
       },
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], ancestors(90)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], ancestors(raiz, 90)",
         "expected": "",
-        "code": "BST b(buildBST({50,30,70,20,40,60,80})); b.ancestors(90); __answer = __discard.str();",
+        "code": "Solution s; Nodo* raiz = buildBST({50,30,70,20,40,60,80}); s.ancestors(raiz, 90); __answer = __discard.str();",
         "hidden": false,
         "validation": {
           "type": "printed"
@@ -210,27 +210,27 @@
         "publicExpected": "(sin valores impresos)"
       },
       {
-        "input": "BST (orden de inserción) = [], ancestors(1)",
+        "input": "BST (orden de inserción) = [], ancestors(raiz, 1)",
         "expected": "",
-        "code": "BST b(buildBST({})); b.ancestors(1); __answer = __discard.str();",
+        "code": "Solution s; Nodo* raiz = buildBST({}); s.ancestors(raiz, 1); __answer = __discard.str();",
         "hidden": true,
         "validation": {
           "type": "printed"
         }
       },
       {
-        "input": "BST (orden de inserción) = [8,4,2,1], ancestors(1)",
+        "input": "BST (orden de inserción) = [8,4,2,1], ancestors(raiz, 1)",
         "expected": "8 4 2",
-        "code": "BST b(buildBST({8,4,2,1})); b.ancestors(1); __answer = __discard.str();",
+        "code": "Solution s; Nodo* raiz = buildBST({8,4,2,1}); s.ancestors(raiz, 1); __answer = __discard.str();",
         "hidden": true,
         "validation": {
           "type": "printed"
         }
       },
       {
-        "input": "BST (orden de inserción) = [8,4,12], ancestors(5)",
+        "input": "BST (orden de inserción) = [8,4,12], ancestors(raiz, 5)",
         "expected": "",
-        "code": "BST b(buildBST({8,4,12})); b.ancestors(5); __answer = __discard.str();",
+        "code": "Solution s; Nodo* raiz = buildBST({8,4,12}); s.ancestors(raiz, 5); __answer = __discard.str();",
         "hidden": true,
         "validation": {
           "type": "printed"
@@ -243,58 +243,58 @@
     "title": "04. whatlevelamI — Nivel de un nodo",
     "difficulty": "Easy",
     "category": "BST",
-    "statement": "Localiza dato usando la propiedad de búsqueda del BST y devuelve su nivel. La raíz está en el nivel 0. Si no existe, devuelve -1.",
+    "statement": "Implementa whatlevelamI(Nodo* raiz, int dato). La plataforma proporciona el puntero raiz del BST (nullptr si está vacío). Localiza dato usando la propiedad de búsqueda del BST y devuelve su nivel. La raíz está en el nivel 0. Si no existe, devuelve -1.",
     "constraints": [
       "BST válido, sin duplicados, posiblemente vacío.",
       "No modifiques el BST.",
       "Tiempo O(h+1); espacio auxiliar O(1) si es iterativo."
     ],
-    "template": "// La plataforma define Nodo: int dato; Nodo* izquierdo; Nodo* derecho;\nclass BST {\nprivate:\n    Nodo* raiz;\n    // Puedes agregar métodos auxiliares aquí.\npublic:\n    explicit BST(Nodo* r) : raiz(r) {}\n\n    int whatlevelamI(int dato) const {\n        // Tu código aquí\n        return -1;\n    }\n};",
+    "template": "/*\nNodo está definido por la plataforma así:\nstruct Nodo {\n    int dato;\n    Nodo* izquierdo;\n    Nodo* derecho;\n};\n*/\nclass Solution {\npublic:\n    int whatlevelamI(Nodo* raiz, int dato) {\n        // Tu código aquí\n        return -1;\n    }\n};",
     "examples": [
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], whatlevelamI(50)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], whatlevelamI(raiz, 50)",
         "output": "0"
       },
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], whatlevelamI(70)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], whatlevelamI(raiz, 70)",
         "output": "1"
       }
     ],
     "tests": [
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], whatlevelamI(50)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], whatlevelamI(raiz, 50)",
         "expected": "0",
-        "code": "BST b(buildBST({50,30,70,20,40,60,80})); __answer = ans(b.whatlevelamI(50));",
+        "code": "Solution s; Nodo* raiz = buildBST({50,30,70,20,40,60,80}); __answer = ans(s.whatlevelamI(raiz, 50));",
         "hidden": false
       },
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], whatlevelamI(70)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], whatlevelamI(raiz, 70)",
         "expected": "1",
-        "code": "BST b(buildBST({50,30,70,20,40,60,80})); __answer = ans(b.whatlevelamI(70));",
+        "code": "Solution s; Nodo* raiz = buildBST({50,30,70,20,40,60,80}); __answer = ans(s.whatlevelamI(raiz, 70));",
         "hidden": false
       },
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], whatlevelamI(40)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], whatlevelamI(raiz, 40)",
         "expected": "2",
-        "code": "BST b(buildBST({50,30,70,20,40,60,80})); __answer = ans(b.whatlevelamI(40));",
+        "code": "Solution s; Nodo* raiz = buildBST({50,30,70,20,40,60,80}); __answer = ans(s.whatlevelamI(raiz, 40));",
         "hidden": false
       },
       {
-        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], whatlevelamI(90)",
+        "input": "Árbol A · BST (orden de inserción) = [50,30,70,20,40,60,80], whatlevelamI(raiz, 90)",
         "expected": "-1",
-        "code": "BST b(buildBST({50,30,70,20,40,60,80})); __answer = ans(b.whatlevelamI(90));",
+        "code": "Solution s; Nodo* raiz = buildBST({50,30,70,20,40,60,80}); __answer = ans(s.whatlevelamI(raiz, 90));",
         "hidden": false
       },
       {
-        "input": "BST (orden de inserción) = [], whatlevelamI(1)",
+        "input": "BST (orden de inserción) = [], whatlevelamI(raiz, 1)",
         "expected": "-1",
-        "code": "BST b(buildBST({})); __answer = ans(b.whatlevelamI(1));",
+        "code": "Solution s; Nodo* raiz = buildBST({}); __answer = ans(s.whatlevelamI(raiz, 1));",
         "hidden": true
       },
       {
-        "input": "BST (orden de inserción) = [8,4,2,1], whatlevelamI(1)",
+        "input": "BST (orden de inserción) = [8,4,2,1], whatlevelamI(raiz, 1)",
         "expected": "3",
-        "code": "BST b(buildBST({8,4,2,1})); __answer = ans(b.whatlevelamI(1));",
+        "code": "Solution s; Nodo* raiz = buildBST({8,4,2,1}); __answer = ans(s.whatlevelamI(raiz, 1));",
         "hidden": true
       }
     ]

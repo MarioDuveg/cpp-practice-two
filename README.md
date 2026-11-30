@@ -1,4 +1,4 @@
-# C++ Practice Judge — Estructuras de datos (ds-v10)
+# C++ Practice Judge — Estructuras de datos (ds-v11)
 
 Plataforma de práctica de algoritmos en **C++17** con editor Monaco, compilación real mediante `g++`, casos visibles y ocultos, y progreso local por ejercicio. Esta versión sustituye el catálogo anterior por 15 problemas.
 
@@ -26,11 +26,11 @@ Hay 100 casos de prueba en total. Cada problema incluye enunciado, restricciones
 
 ### Convenciones de los ejercicios
 
-- Para BST, el juez proporciona `Nodo` (`dato`, `izquierdo`, `derecho`), construye el árbol y llama a los métodos de la clase `BST`. Conserva el constructor de la plantilla; no necesitas implementar `main()` ni inserción. La raíz tiene nivel 0 y la altura de un árbol vacío es -1. Los arreglos que describen un BST representan el orden de inserción, no un recorrido.
-- Los demás problemas utilizan métodos de `class Solution`. No escribas `main()`: el juez lo genera. Los headers STL requeridos están incluidos.
+- Para BST, el juez proporciona `Nodo` (`dato`, `izquierdo`, `derecho`), construye el árbol y llama a los métodos de `class Solution` pasando `Nodo* raiz` como primer parámetro. La definición de `Nodo` aparece como comentario en cada plantilla; no la declares de nuevo. No necesitas implementar `main()`, constructores ni inserción. La raíz tiene nivel 0 y la altura de un árbol vacío es -1. Los arreglos que describen un BST representan el orden de inserción, no un recorrido.
+- Los 15 problemas utilizan métodos públicos de `class Solution`. No escribas `main()`: el juez lo genera. Los headers STL requeridos están incluidos.
 - Los grafos son dirigidos con vértices numerados desde 0. DFS recorre vecinos en orden creciente; BFS conserva el orden de cada lista. `isTree` considera árboles dirigidos con una raíz, y `bipartiteGraph` ignora la orientación de los arcos. Se admite el caso de un solo vértice sin arcos.
 - Las complejidades y las estructuras exigidas forman parte de los requisitos didácticos. El juez verifica resultados y aplica límites de tiempo, pero no demuestra formalmente la complejidad ni comprueba de forma estática que se utilice una estructura específica o que no se invoquen funciones prohibidas. Es necesaria la revisión del código para esos criterios.
-- El progreso se guarda en `localStorage` con un espacio de nombres nuevo, para evitar cargar código o marcas de ejercicios del catálogo anterior. Se conservan los datos antiguos en el navegador, pero no se muestran en el nuevo catálogo.
+- El código de los cuatro BST utiliza nuevas claves de `localStorage` para mostrar las plantillas actualizadas sin sobrescribir el código anterior. Los otros 11 ejercicios y las marcas de resuelto conservan sus claves de ds-v10.
 
 ## Ejecutar localmente
 
@@ -51,7 +51,7 @@ Para un despliegue nuevo, sube el proyecto a GitHub y conecta el repositorio med
 
 ### Verificación y diagnóstico
 
-- `GET /api/health` debe indicar `ok: true`, `version: "ds-v10"`, `standard: "C++17"` y `problems: 15`.
+- `GET /api/health` debe indicar `ok: true`, `version: "ds-v11"`, `standard: "C++17"` y `problems: 15`.
 - `GET /api/diagnostics/compiler` verifica la disponibilidad del compilador y una compilación mínima. En Docker, `pchExists` debe ser `true`.
 - Los logs de Render registran las peticiones de API y las etapas de compilación y ejecución.
 - Límites existentes: 45 segundos de compilación, 3.5 segundos por caso, 55 segundos globales del servidor y 60 segundos para peticiones POST del navegador. El límite de concurrencia predeterminado es un envío.
